@@ -25,6 +25,18 @@ public class PlayerController : MonoBehaviour
 
     public float coyoteTime;
 
+    public enum MoveState
+    {
+        idle, move, walk, jump
+    }
+    private MoveState currentMoveState = MoveState.idle;
+
+    private bool isDashing = false;
+    public float dashSpeed;
+    private bool dashTriggered;
+
+    public float timeDashing;
+    public float dashDuration;
 
     public enum FacingDirection
     {
@@ -43,7 +55,7 @@ public class PlayerController : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         
         //The input from the player needs to be determined and then passed in the to the MovementUpdate which should
@@ -63,37 +75,71 @@ public class PlayerController : MonoBehaviour
             playerInput.x += 1f;
         }
 
+
         MovementUpdate(playerInput);
-
-
-        //if (GetFacingDirection() == FacingDirection.left)
-        //{
-        //    player.flipX = true;
-        //}
-        //if (GetFacingDirection() == FacingDirection.right)
-        //{
-        //    player.flipX = false;
-        //}
-
-
-
-        //if(IsGrounded() == true)
-        //{
-            
-        //}
-        
+     
 
     }
 
-    private void MovementUpdate(Vector2 playerInput)
+    void Update()
     {
+        if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
+        {
+            isDashing = true;
+        }
+        else
+        {
+            isDashing = false;
+        }
+    }
+
+ 
+
+    private void MovementUpdate(Vector2 playerInput)
+    {     
 
         Vector2 newVelocity = rb.linearVelocity;
 
+        if (!isDashing)
+        {
+            newVelocity = WalkUpdate(playerInput, newVelocity);
+        } 
+        else
+        {
+            if (dashTriggered)
+            {
+                if(player.flipX == true)
+                {
+                    newVelocity.x = -dashSpeed;
+                }
+                else
+                {
+                    newVelocity.x = dashSpeed;
+                }
+                
+                dashTriggered = false;
+            }
+
+            timeDashing += Time.deltaTime;
+
+                if (timeDashing > dashDuration)
+                {
+                    isDashing = false;
+                    timeDashing = 0f;
+                }
+        }
+
+        rb.linearVelocity = newVelocity;
+               
+
+    }
+
+    private Vector2 WalkUpdate(Vector2 playerInput, Vector2 newVelocity)
+    {
         newVelocity.y += gravity * Time.deltaTime;
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded() == true)
-        {          
+        {
             newVelocity.y = initialJumpVelocity;
 
             coyoteTime = 0f; //sets the timer to 0 to start counting up again
@@ -104,11 +150,12 @@ public class PlayerController : MonoBehaviour
         {
             //accelerate
             newVelocity += playerInput * acceleration * Time.deltaTime;
-           
-        } else
+
+        }
+        else
         {
             //something
-            
+
         }
 
         if (newVelocity.y < -terminalSpeed) // if new velocity is negative it means the player is falling down
@@ -116,9 +163,7 @@ public class PlayerController : MonoBehaviour
             newVelocity.y = -terminalSpeed; // sets the deceleration speed to be the same
         }
 
-        rb.linearVelocity = newVelocity;
-               
-
+        return newVelocity;
     }
 
     public bool IsWalking()
