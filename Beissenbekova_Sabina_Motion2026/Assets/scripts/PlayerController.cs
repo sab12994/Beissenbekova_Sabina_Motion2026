@@ -18,8 +18,10 @@ public class PlayerController : MonoBehaviour
 
     float gravity;
     public float apexHeight;
+    float higherApexHeight = 4;
     public float apexTIme;
     float initialJumpVelocity;
+    bool wasJumpTriggered = false;
 
     public float terminalSpeed;
 
@@ -91,6 +93,29 @@ public class PlayerController : MonoBehaviour
         {
             isDashing = false;
         }
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded() == true)
+        {
+            wasJumpTriggered = true;            
+
+            coyoteTime = 0f; //sets the timer to 0 to start counting up again
+
+        }
+
+        if (Keyboard.current.spaceKey.isPressed && IsGrounded() == true)
+        {
+            if(apexHeight <= higherApexHeight)
+            {
+                apexHeight += 1;
+            }
+
+            wasJumpTriggered = true;
+
+            coyoteTime = 0f; //sets the timer to 0 to start counting up again
+
+        }
+
+
     }
 
  
@@ -99,7 +124,10 @@ public class PlayerController : MonoBehaviour
     {     
 
         Vector2 newVelocity = rb.linearVelocity;
+        newVelocity = WalkUpdate(playerInput, newVelocity);
 
+
+        /*
         if (!isDashing)
         {
             newVelocity = WalkUpdate(playerInput, newVelocity);
@@ -128,26 +156,21 @@ public class PlayerController : MonoBehaviour
                     timeDashing = 0f;
                 }
         }
+        */
 
         rb.linearVelocity = newVelocity;
-               
+        print("rb velocity: " + rb.linearVelocity);
 
     }
 
     private Vector2 WalkUpdate(Vector2 playerInput, Vector2 newVelocity)
     {
         newVelocity.y += gravity * Time.deltaTime;
-
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded() == true)
-        {
-            newVelocity.y = initialJumpVelocity;
-
-            coyoteTime = 0f; //sets the timer to 0 to start counting up again
-
-        }
+              
 
         if (playerInput.x != 0f)
         {
+            print("accelerating: " + (playerInput * acceleration * Time.deltaTime));
             //accelerate
             newVelocity += playerInput * acceleration * Time.deltaTime;
 
@@ -163,6 +186,14 @@ public class PlayerController : MonoBehaviour
             newVelocity.y = -terminalSpeed; // sets the deceleration speed to be the same
         }
 
+        if (wasJumpTriggered)
+        {
+            newVelocity.y = initialJumpVelocity;
+
+            wasJumpTriggered = false;
+        }
+
+        print("returning newVelocity: " + newVelocity);
         return newVelocity;
     }
 
