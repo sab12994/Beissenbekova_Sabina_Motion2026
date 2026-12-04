@@ -7,8 +7,8 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public Rigidbody2D rb;
-    public float maxSpeed;
-    public float accelerationTIme;
+    public float maxSpeed = 0.5f;
+    public float accelerationTIme = 0.1f;
     float acceleration;
 
     public SpriteRenderer player;
@@ -89,10 +89,20 @@ public class PlayerController : MonoBehaviour
         if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
         {
             isDashing = true;
+            
         }
         else
         {
             isDashing = false;
+        }
+
+        if (Keyboard.current.leftShiftKey.isPressed)
+        {
+            maxSpeed = 4;
+        }
+        else
+        {
+            maxSpeed = 0.5f;
         }
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded() == true)
