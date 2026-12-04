@@ -18,14 +18,15 @@ public class PlayerController : MonoBehaviour
 
     float gravity;
     public float apexHeight;
-    float higherApexHeight = 4;
-    public float apexTIme;
+    float higherApexHeight = 7f;
+    public float apexTIme = 4f;
     float initialJumpVelocity;
     bool wasJumpTriggered = false;
 
     public float terminalSpeed;
 
-    public float coyoteTime;
+    //public float coyoteTime;
+    public float highJumpTimer;
 
     public enum MoveState
     {
@@ -98,21 +99,27 @@ public class PlayerController : MonoBehaviour
         {
             wasJumpTriggered = true;            
 
-            coyoteTime = 0f; //sets the timer to 0 to start counting up again
+            //coyoteTime = 0f; //sets the timer to 0 to start counting up again
 
         }
 
         if (Keyboard.current.spaceKey.isPressed && IsGrounded() == true)
         {
-            if(apexHeight <= higherApexHeight)
-            {
-                apexHeight += 1;
-            }
 
             wasJumpTriggered = true;
 
-            coyoteTime = 0f; //sets the timer to 0 to start counting up again
+            highJumpTimer += 1f;
+            if (highJumpTimer <= 3f)
+            {
+                apexHeight = higherApexHeight;
+            }            
 
+            //coyoteTime = 0f; //sets the timer to 0 to start counting up again
+
+        }
+        else
+        {
+            highJumpTimer = 0f;
         }
 
 
@@ -127,7 +134,7 @@ public class PlayerController : MonoBehaviour
         newVelocity = WalkUpdate(playerInput, newVelocity);
 
 
-        /*
+        
         if (!isDashing)
         {
             newVelocity = WalkUpdate(playerInput, newVelocity);
@@ -156,7 +163,7 @@ public class PlayerController : MonoBehaviour
                     timeDashing = 0f;
                 }
         }
-        */
+        
 
         rb.linearVelocity = newVelocity;
         print("rb velocity: " + rb.linearVelocity);
@@ -218,11 +225,11 @@ public class PlayerController : MonoBehaviour
         }
         else
         {            
-            if (coyoteTime <= 1f) //timer for the double jumping 
-            {
-                coyoteTime += Time.deltaTime;
-                return true;
-            }
+            //if (coyoteTime <= 1f) //timer for the double jumping 
+            //{
+            //    coyoteTime += Time.deltaTime;
+            //    return true;
+            //}
             return false;
         }  
     }
