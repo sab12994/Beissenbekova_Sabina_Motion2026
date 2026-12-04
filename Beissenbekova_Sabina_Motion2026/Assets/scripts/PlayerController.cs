@@ -88,7 +88,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
         {
-            isDashing = true;
+            isDashing = true; //doesn't work, try solve it later
             
         }
         else
@@ -98,11 +98,11 @@ public class PlayerController : MonoBehaviour
 
         if (Keyboard.current.leftShiftKey.isPressed)
         {
-            maxSpeed = 4;
+            maxSpeed = 4; // setting the new max speed for when the left shift is pressed
         }
         else
         {
-            maxSpeed = 0.5f;
+            maxSpeed = 0.5f; // setting it back to what it was before
         }
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded() == true)
@@ -115,21 +115,23 @@ public class PlayerController : MonoBehaviour
 
         if (Keyboard.current.spaceKey.isPressed && IsGrounded() == true)
         {
+                       
 
-            wasJumpTriggered = true;
+            highJumpTimer += 1f; //timer for the higherApexHeight duration
 
-            highJumpTimer += 1f;
             if (highJumpTimer <= 3f)
             {
-                apexHeight = higherApexHeight;
-            }            
+                apexHeight = higherApexHeight; //setting the new max jump height 
+            }
+
+            wasJumpTriggered = true;
 
             //coyoteTime = 0f; //sets the timer to 0 to start counting up again
 
         }
         else
         {
-            highJumpTimer = 0f;
+            highJumpTimer = 0f; //setting the timer back to 0
         }
 
 
