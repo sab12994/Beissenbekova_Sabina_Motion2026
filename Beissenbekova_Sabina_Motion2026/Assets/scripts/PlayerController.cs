@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
     public float friction;
 
     float gravity;
-    public float apexHeight;
+    public float apexHeight = 4f;
     float higherApexHeight = 7f;
     public float apexTIme = 4f;
     float initialJumpVelocity;
@@ -107,31 +107,37 @@ public class PlayerController : MonoBehaviour
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded() == true)
         {
-            wasJumpTriggered = true;            
+            wasJumpTriggered = true;
+
+            highJumpTimer += 1f; //timer for the higherApexHeight duration
 
             //coyoteTime = 0f; //sets the timer to 0 to start counting up again
 
         }
 
-        if (Keyboard.current.spaceKey.isPressed && IsGrounded() == true)
+        if (Keyboard.current.ctrlKey.wasPressedThisFrame)
         {
-                       
+           
+                if(Keyboard.current.spaceKey.isPressed == true)
+                {                    
 
-            highJumpTimer += 1f; //timer for the higherApexHeight duration
+                    if (highJumpTimer >= 1f)
+                    {
+                        apexHeight = higherApexHeight; //setting the new max jump height 
+                        wasJumpTriggered = true;
+                        highJumpTimer = 0f; //setting the timer back to 0
+                    }
 
-            if (highJumpTimer <= 3f)
-            {
-                apexHeight = higherApexHeight; //setting the new max jump height 
-            }
-
-            wasJumpTriggered = true;
-
+                }
+                
+            
             //coyoteTime = 0f; //sets the timer to 0 to start counting up again
 
         }
         else
         {
-            highJumpTimer = 0f; //setting the timer back to 0
+            
+            apexHeight = 4f;
         }
 
 
