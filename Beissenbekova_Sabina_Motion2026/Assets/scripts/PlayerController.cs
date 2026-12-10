@@ -89,12 +89,11 @@ public class PlayerController : MonoBehaviour
         if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
         {
             isDashing = true; //doesn't work, try solve it later
-            
+            dashTriggered = true;
         }
-        else
-        {
-            isDashing = false;
-        }
+        
+
+
 
         if (Keyboard.current.leftShiftKey.isPressed)
         {
@@ -161,7 +160,7 @@ public class PlayerController : MonoBehaviour
         {
             if (dashTriggered)
             {
-                if(player.flipX == true)
+                if (player.flipX == true)
                 {
                     newVelocity.x = -dashSpeed;
                 }
@@ -169,17 +168,18 @@ public class PlayerController : MonoBehaviour
                 {
                     newVelocity.x = dashSpeed;
                 }
-                
+
+
                 dashTriggered = false;
             }
 
             timeDashing += Time.deltaTime;
 
-                if (timeDashing > dashDuration)
-                {
-                    isDashing = false;
-                    timeDashing = 0f;
-                }
+            if (timeDashing > dashDuration)
+            {
+                isDashing = false;
+                timeDashing = 0f;
+            }
         }
         
 

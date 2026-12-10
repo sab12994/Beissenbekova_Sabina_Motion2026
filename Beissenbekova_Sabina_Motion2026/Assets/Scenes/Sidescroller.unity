@@ -1789,9 +1789,9 @@ MonoBehaviour:
   apexTIme: 1
   terminalSpeed: 6
   highJumpTimer: 0
-  dashSpeed: 0
+  dashSpeed: 10
   timeDashing: 0
-  dashDuration: 0
+  dashDuration: 0.2
 --- !u!4 &1433354315
 Transform:
   m_ObjectHideFlags: 0
