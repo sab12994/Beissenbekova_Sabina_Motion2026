@@ -27,6 +27,14 @@ public class PlayerController : MonoBehaviour
 
     //public float coyoteTime;
     public float highJumpTimer;
+    public float timeAfterDashing;
+
+
+    public GameObject bombPrefab;
+    public float spawningTime;
+    public Transform spawningPos1;
+    public Transform spawningPos2;
+
 
     public enum MoveState
     {
@@ -86,23 +94,21 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        spawningTime += Time.deltaTime;
+
+        if (spawningTime > 0.8f)
+        {
+            spawningTime = 0f;
+            bombSpawn();
+        }
+
+
         if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
         {
             isDashing = true; //doesn't work, try solve it later
             dashTriggered = true;
         }
-        
-
-
-
-        if (Keyboard.current.leftShiftKey.isPressed)
-        {
-            maxSpeed = 4; // setting the new max speed for when the left shift is pressed
-        }
-        else
-        {
-            maxSpeed = 0.5f; // setting it back to what it was before
-        }
+                       
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded() == true)
         {
@@ -118,31 +124,34 @@ public class PlayerController : MonoBehaviour
         {
            
                 if(Keyboard.current.spaceKey.isPressed == true)
-                {                    
-
+                {
                     if (highJumpTimer >= 1f)
                     {
                         apexHeight = higherApexHeight; //setting the new max jump height 
                         wasJumpTriggered = true;
                         highJumpTimer = 0f; //setting the timer back to 0
                     }
-
-                }
-                
+                }               
             
             //coyoteTime = 0f; //sets the timer to 0 to start counting up again
 
         }
         else
-        {
-            
+        {            
             apexHeight = 4f;
         }
 
 
     }
 
- 
+    void bombSpawn()
+    {
+        float spawnLocX = Random.Range(spawningPos1.position.x, spawningPos2.position.x);
+        float spawnLocY = Random.Range(spawningPos1.position.y, spawningPos2.position.y);
+        Vector2 spawnLoc = new Vector3(spawnLocX, spawnLocY, -1f);
+
+        GameObject clone = Instantiate(bombPrefab, spawnLoc, Quaternion.identity);
+    }
 
     private void MovementUpdate(Vector2 playerInput)
     {     
@@ -155,6 +164,7 @@ public class PlayerController : MonoBehaviour
         if (!isDashing)
         {
             newVelocity = WalkUpdate(playerInput, newVelocity);
+            
         } 
         else
         {
@@ -169,7 +179,6 @@ public class PlayerController : MonoBehaviour
                     newVelocity.x = dashSpeed;
                 }
 
-
                 dashTriggered = false;
             }
 
@@ -179,7 +188,16 @@ public class PlayerController : MonoBehaviour
             {
                 isDashing = false;
                 timeDashing = 0f;
+
+                timeAfterDashing += Time.deltaTime;
+                maxSpeed = 4f;
             }
+
+            if (timeAfterDashing > 3f)
+            {
+                maxSpeed = 0.5f;
+            }
+
         }
         
 
