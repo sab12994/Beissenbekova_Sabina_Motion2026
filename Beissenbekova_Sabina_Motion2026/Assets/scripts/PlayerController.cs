@@ -94,13 +94,13 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        spawningTime += Time.deltaTime;
+        //spawningTime += Time.deltaTime;
 
-        if (spawningTime > 0.8f)
-        {
-            spawningTime = 0f;
-            bombSpawn();
-        }
+        //if (spawningTime > 0.8f)
+        //{
+        //    spawningTime = 0f;
+        //    bombSpawn();
+        //}
 
 
         if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
