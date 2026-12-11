@@ -11,7 +11,7 @@ public class physicsMechanicPrefabBomb : MonoBehaviour
     {
         bc = player.GetComponent<Collision2D>();
 
-        Destroy(gameObject, 3f);
+        Destroy(gameObject, 3f); // destroying the prefab 3 seconds after spawning
     }
 
     // Update is called once per frame
@@ -24,7 +24,7 @@ public class physicsMechanicPrefabBomb : MonoBehaviour
     {
         if (collision == bc)
         {
-            Destroy(gameObject);
+            Destroy(gameObject); // destroying the spawned bomb prefab on collision with the player
         }
     }
 }
